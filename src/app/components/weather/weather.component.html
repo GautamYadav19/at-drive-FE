@@ -1,0 +1,49 @@
+<div class="weather-card">
+  <!-- Search -->
+
+  <div class="input-group mb-4">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Enter city name..."
+      [(ngModel)]="city"
+      (keyup.enter)="loadWeather()"
+    />
+
+    <button class="btn btn-primary" (click)="loadWeather()">Search</button>
+  </div>
+
+  <!-- Weather Data -->
+
+  <div *ngIf="weatherData">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <h3 class="mb-3">Weather Information</h3>
+
+        <h1 class="temp">{{ weatherData.temperature | number: "1.0-0" }}°C</h1>
+
+        <h5>{{ weatherData.weather }}</h5>
+
+        <p class="text-muted">
+          {{ weatherData.description }}
+        </p>
+
+        <h6>📍 {{ weatherData.city }}</h6>
+      </div>
+
+      <div class="col-md-6">
+        <div class="weather-stats">
+          <div class="stat-box">
+            <h6>Humidity</h6>
+            <h4>{{ weatherData.humidity }}%</h4>
+          </div>
+
+          <div class="stat-box">
+            <h6>Wind Speed</h6>
+            <h4>{{ weatherData.windSpeed }}</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

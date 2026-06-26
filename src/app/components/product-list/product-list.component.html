@@ -1,0 +1,93 @@
+<div class="container-fluid dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div>
+      <h2 class="fw-bold mb-1">Dashboard</h2>
+      <p class="text-muted">Manage your products and inventory</p>
+    </div>
+
+    <div>
+      <button class="btn btn-danger me-3 px-4" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+      </button>
+
+      <button class="btn btn-primary px-4" routerLink="/add">
+        <i class="bi bi-plus-lg"></i>
+        Add Product
+      </button>
+    </div>
+  </div>
+
+  <!-- Weather Section -->
+  <div class="weather-wrapper">
+    <app-weather></app-weather>
+  </div>
+
+  <!-- Product Section -->
+
+  <div class="product-section">
+    <div class="section-title">
+      <div>
+        <h2> Products</h2>
+        <p class="text-muted">Manage your products and inventory</p>
+      </div>
+    </div>
+
+    <div class="table-card">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Description</th>
+            <th width="200">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngIf="products.length === 0">
+            <td colspan="5" class="text-center py-5">No Products Found</td>
+          </tr>
+
+          <tr *ngFor="let product of products; let i = index">
+            <td>{{ i + 1 }}</td>
+
+            <td>
+              <div class="product-name">
+                <div class="product-avatar">
+                  {{ product.name.charAt(0) }}
+                </div>
+
+                {{ product.name }}
+              </div>
+            </td>
+
+            <td>₹ {{ product.price }}</td>
+
+            <td>
+              {{ product.description }}
+            </td>
+
+            <td>
+              <button
+                class="btn btn-warning btn-sm me-2"
+                (click)="editProduct(product._id)"
+              >
+                Edit
+              </button>
+
+              <button
+                class="btn btn-danger btn-sm"
+                (click)="deleteProduct(product._id)"
+              >
+                Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

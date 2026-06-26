@@ -1,0 +1,35 @@
+.weather-card {
+  background: linear-gradient(135deg, #eef4ff, #ffffff);
+
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.temp {
+  font-size: 60px;
+  font-weight: 700;
+}
+
+.weather-stats {
+  display: flex;
+  gap: 15px;
+}
+
+.stat-box {
+  flex: 1;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.input-group input {
+  height: 48px;
+  border-radius: 10px 0 0 10px;
+}
+
+.input-group button {
+  border-radius: 0 10px 10px 0;
+}

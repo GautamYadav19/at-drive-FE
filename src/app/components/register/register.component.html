@@ -1,0 +1,73 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">Register</h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="registerForm" (ngSubmit)="register()">
+            <!-- Username -->
+
+            <div class="mb-3">
+              <label class="form-label"> Username </label>
+
+              <input
+                type="text"
+                class="form-control"
+                formControlName="username"
+              />
+
+              <small
+                class="text-danger"
+                *ngIf="
+                  registerForm.get('username')?.touched &&
+                  registerForm.get('username')?.invalid
+                "
+              >
+                Username is required
+              </small>
+            </div>
+
+            <!-- Password -->
+
+            <div class="mb-3">
+              <label class="form-label"> Password </label>
+
+              <input
+                type="password"
+                class="form-control"
+                formControlName="password"
+              />
+
+              <small
+                class="text-danger"
+                *ngIf="
+                  registerForm.get('password')?.touched &&
+                  registerForm.get('password')?.invalid
+                "
+              >
+                Password is required
+              </small>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn-primary w-100"
+              [disabled]="registerForm.invalid"
+            >
+              Register
+            </button>
+          </form>
+
+          <div class="text-center mt-3">
+            Already have an account?
+
+            <a routerLink="/login"> Login </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

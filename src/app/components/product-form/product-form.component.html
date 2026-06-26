@@ -1,0 +1,88 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h4 class="mb-0">
+            {{ isEditMode ? "Edit Product" : "Add Product" }}
+          </h4>
+        </div>
+
+        <div class="card-body">
+          <form [formGroup]="productForm" (ngSubmit)="submit()">
+            <div class="mb-3">
+              <label class="form-label"> Product Name </label>
+
+              <input type="text" class="form-control" formControlName="name" />
+
+              <small
+                class="text-danger"
+                *ngIf="
+                  productForm.get('name')?.touched &&
+                  productForm.get('name')?.invalid
+                "
+              >
+                Product Name is required
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Price </label>
+
+              <input
+                type="number"
+                class="form-control"
+                formControlName="price"
+              />
+
+              <small
+                class="text-danger"
+                *ngIf="
+                  productForm.get('price')?.touched &&
+                  productForm.get('price')?.invalid
+                "
+              >
+                Price is required
+              </small>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label"> Description </label>
+
+              <textarea
+                rows="4"
+                class="form-control"
+                formControlName="description"
+              >
+              </textarea>
+
+              <small
+                class="text-danger"
+                *ngIf="
+                  productForm.get('description')?.touched &&
+                  productForm.get('description')?.invalid
+                "
+              >
+                Description is required
+              </small>
+            </div>
+
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-secondary me-2" routerLink="/">
+                Back
+              </button>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="productForm.invalid"
+              >
+                {{ isEditMode ? "Update" : "Save" }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
